@@ -57,7 +57,7 @@ echo 2. Create database: psql -U postgres -c "CREATE DATABASE webcv_db;"
 echo 3. Run: flask db init
 echo 4. Run: flask db migrate -m "Initial migration"
 echo 5. Run: flask db upgrade
-echo 6. Run: python seed.py
+echo 6. Run: python -m scripts.seed
 echo 7. Run: python run.py
 echo ================================================
 echo.

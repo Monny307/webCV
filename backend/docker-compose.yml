@@ -43,7 +43,7 @@ services:
         echo 'Waiting for database...' &&
         sleep 5 &&
         flask db upgrade &&
-        python seed.py &&
+        python -m scripts.seed &&
         gunicorn -c gunicorn_config.py run:app
       "
 

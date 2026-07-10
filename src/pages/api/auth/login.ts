@@ -17,6 +17,10 @@ const DEMO_ACCOUNTS = {
   }
 }
 
+const createToken = (role: 'user' | 'admin') => {
+  return `${role}-demo-${Buffer.from(`${role}:${Date.now()}`).toString('base64')}`
+}
+
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method not allowed' })
@@ -33,6 +37,8 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     const { password: _, ...userWithoutPassword } = user
     return res.status(200).json({
       success: true,
+      access_token: createToken(user.role),
+      refresh_token: createToken(user.role),
       user: userWithoutPassword
     })
   }

@@ -6,14 +6,16 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
 from datetime import datetime
 import logging
-from auto_scraper import BongThomScraper
+import os
+from scraper.auto_scraper import BongThomScraper
 
 # Setup logging
+os.makedirs('logs', exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('scheduler.log'),
+        logging.FileHandler('logs/scheduler.log'),
         logging.StreamHandler()
     ]
 )

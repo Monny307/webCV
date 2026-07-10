@@ -18,12 +18,15 @@ from app import create_app, db
 from app.models import Job
 from sqlalchemy import and_
 
+import os
+
 # Setup logging
+os.makedirs('logs', exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('scraper_logs.log'),
+        logging.FileHandler('logs/scraper_logs.log'),
         logging.StreamHandler()
     ]
 )

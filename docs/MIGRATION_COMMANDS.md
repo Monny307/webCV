@@ -1,3 +1,6 @@
+# Database Migration Commands Reference
+
+```python
 """
 Quick command reference for Flask-Migrate database operations
 """
@@ -97,3 +100,5 @@ flask db upgrade --sql
 # flask shell
 # >>> from app import db
 # >>> db.engine.execute('SELECT 1').scalar()
+
+```
